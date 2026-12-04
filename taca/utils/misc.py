@@ -12,6 +12,31 @@ from email.mime.text import MIMEText
 from taca.utils import statusdb
 
 
+def get_boot_time():
+    """Return the time of the last system boot as a datetime, or None if it
+    cannot be determined (only supported on Linux, via /proc/stat).
+    """
+    try:
+        with open("/proc/stat") as stat_file:
+            for line in stat_file:
+                if line.startswith("btime"):
+                    return datetime.fromtimestamp(int(line.split()[1]))
+    except (OSError, ValueError, IndexError):
+        pass
+    return None
+
+
+def created_before_last_boot(path):
+    """Return True if the file at path was last modified before the most
+    recent system boot, i.e. any process that created it can no longer be
+    running. Returns False if the boot time cannot be determined.
+    """
+    boot_time = get_boot_time()
+    if boot_time is None:
+        return False
+    return datetime.fromtimestamp(os.path.getmtime(path)) < boot_time
+
+
 def send_mail(subject, content, receiver):
     """Sends an email.
 

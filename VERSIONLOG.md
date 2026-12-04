@@ -1,5 +1,9 @@
 # TACA Version Log
 
+## 20261202.1
+
+Restart Illumina transfers that were interrupted by a server reboot
+
 ## 20261201.1
 
 Add min version for six for compatibility with cloudant

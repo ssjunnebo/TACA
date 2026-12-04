@@ -387,7 +387,17 @@ class Run:
                     # Rows have two columns: run and transfer date
                     if row[0] == os.path.basename(self.id):
                         return True
-            if os.path.exists(os.path.join(self.run_dir, "transferring")):
+            transferring_file = os.path.join(self.run_dir, "transferring")
+            if os.path.exists(transferring_file):
+                if misc.created_before_last_boot(transferring_file):
+                    # The server was rebooted during the transfer, so the rsync
+                    # process is dead. Remove the indicator so the transfer restarts.
+                    logger.warning(
+                        f"Found stale transfer indicator for run {self.id} created "
+                        "before the last reboot. Removing it to restart the transfer."
+                    )
+                    os.remove(transferring_file)
+                    return False
                 return True
             return False
         except OSError:
