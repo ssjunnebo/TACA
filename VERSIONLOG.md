@@ -1,8 +1,12 @@
 # TACA Version Log
 
-## 20261202.1
+## 20261211.1
 
 Restart Illumina transfers that were interrupted by a server reboot
+
+##20261204.1
+
+Argument bugfix + remove 6 due to different miarka deployment workaround
 
 ## 20261201.1
 
